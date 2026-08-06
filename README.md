@@ -54,14 +54,19 @@ Flutter Developer with 3+ years of experience building Android, iOS, and Flutter
 
 ### 📱 PODIEM
 
-Social networking platform including
+Worked on a large-scale cross-platform application for the Indian cinema ecosystem consisting of:
 
-- Posts
-- Chat
-- Jobs
-- Shelter
-- Marketplace
-- Notifications
+- 🎬 Movie discovery & rating platform (PULSE)
+- 🎭 Professional networking platform (CREATORS)
+- 🔐 Firebase Authentication
+- 🔔 Push Notifications
+- 🎥 TMDB Integration
+- 💬 Real-time Chat
+- 📸 Instagram Story Sharing
+- 🤖 AI-powered Movie Recommendations
+- 🌐 REST APIs
+
+---
 
 🎮 Housie / Tambola Multiplayer
 
@@ -78,6 +83,7 @@ Features
 🎨 Smooth animations and responsive UI
 📊 Game history and player rankings
 
+---
 
 ### 🎮 Multiplayer Card Game
 
@@ -87,18 +93,8 @@ Features
 - PostgreSQL Functions
 - Getx Architecture
 
-### 💼 Money Minds Admin
-
-Admin dashboard
-
-- User Management
-- Roles & Permissions
-- Analytics
-- Content Management
-
 ---
 
 ## Connect with Me
 
 - LinkedIn: https://www.linkedin.com/in/vijay-p-018930115/
-- Email: vijay4royal@email.com
