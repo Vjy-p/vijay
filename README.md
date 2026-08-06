@@ -63,6 +63,22 @@ Social networking platform including
 - Marketplace
 - Notifications
 
+🎮 Housie / Tambola Multiplayer
+
+A modern real-time multiplayer Housie (Tambola/Bingo) game built with Flutter and Supabase.
+
+Features
+🎲 Automatic ticket generation
+👥 Real-time multiplayer gameplay
+🤖 Offline AI opponents
+⚡ Live synchronization using Supabase Realtime
+🏆 Winner validation
+📱 Android, iOS
+🔐 Secure PostgreSQL RPCs and Row Level Security (RLS)
+🎨 Smooth animations and responsive UI
+📊 Game history and player rankings
+
+
 ### 🎮 Multiplayer Card Game
 
 - Real-time multiplayer
