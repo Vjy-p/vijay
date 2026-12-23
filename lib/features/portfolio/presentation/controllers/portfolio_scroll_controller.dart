@@ -1,0 +1,94 @@
+import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/constants/app_spacing.dart';
+
+/// Named page sections linked from the navigation bar and scroll spy.
+enum PortfolioSection {
+  about('About'),
+  projects('Projects'),
+  experience('Experience'),
+  skills('Skills');
+
+  const PortfolioSection(this.label);
+
+  final String label;
+}
+
+/// Manages scrolling, scroll progress, and active-section tracking for the portfolio page.
+class PortfolioScrollController {
+  PortfolioScrollController() {
+    scrollController.addListener(_handleScroll);
+  }
+
+  final ScrollController scrollController = ScrollController();
+  final ValueNotifier<PortfolioSection?> activeSection =
+      ValueNotifier<PortfolioSection?>(null);
+  final ValueNotifier<double> scrollProgress = ValueNotifier<double>(0);
+
+  final GlobalKey homeKey = GlobalKey();
+  final GlobalKey contactKey = GlobalKey();
+  final Map<PortfolioSection, GlobalKey> sectionKeys = {
+    for (final section in PortfolioSection.values) section: GlobalKey(),
+  };
+
+  GlobalKey keyFor(PortfolioSection section) => sectionKeys[section]!;
+
+  void _handleScroll() {
+    if (!scrollController.hasClients) return;
+    final position = scrollController.position;
+    final max = position.maxScrollExtent;
+    scrollProgress.value = max <= 0
+        ? 0
+        : (scrollController.offset / max).clamp(0.0, 1.0);
+
+    PortfolioSection? current;
+    for (final section in PortfolioSection.values) {
+      final box =
+          sectionKeys[section]?.currentContext?.findRenderObject()
+              as RenderBox?;
+      if (box != null &&
+          box.localToGlobal(Offset.zero).dy < AppSpacing.scrollSpyTriggerY) {
+        current = section;
+      }
+    }
+    activeSection.value = current;
+  }
+
+  void scrollToSection(BuildContext context, PortfolioSection section) {
+    scrollToKey(context, keyFor(section));
+  }
+
+  void scrollToKey(BuildContext context, GlobalKey key) {
+    if (!scrollController.hasClients) return;
+    final renderObject = key.currentContext?.findRenderObject();
+    if (renderObject == null) return;
+
+    final viewport = RenderAbstractViewport.of(renderObject);
+    final rawOffset =
+        viewport.getOffsetToReveal(renderObject, 0).offset -
+        AppSpacing.scrollOffsetCorrection;
+    final target = rawOffset.clamp(
+      0.0,
+      scrollController.position.maxScrollExtent,
+    );
+
+    if (MediaQuery.disableAnimationsOf(context)) {
+      scrollController.jumpTo(target);
+    } else {
+      scrollController.animateTo(
+        target,
+        duration: AppSpacing.scrollDuration,
+        curve: Curves.easeInOutCubic,
+      );
+    }
+  }
+
+  void dispose() {
+    scrollController
+      ..removeListener(_handleScroll)
+      ..dispose();
+    activeSection.dispose();
+    scrollProgress.dispose();
+  }
+}
