@@ -76,6 +76,7 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
         children: [
           const _AmbientGlowBackground(),
           SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
             controller: _scroll.scrollController,
             child: Column(
               children: [
@@ -92,12 +93,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   bio: profile.aboutBio,
                   facts: profile.aboutFacts,
                 ),
-                ProjectsSection(
-                  key: _scroll.keyFor(PortfolioSection.projects),
-                  projects: profile.projects,
-                  githubUrl: profile.githubUrl,
-                  linkLauncher: widget.linkLauncher,
-                ),
                 ExperienceSection(
                   key: _scroll.keyFor(PortfolioSection.experience),
                   experiences: profile.experiences,
@@ -106,6 +101,13 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   key: _scroll.keyFor(PortfolioSection.skills),
                   groups: profile.skillGroups,
                 ),
+                ProjectsSection(
+                  key: _scroll.keyFor(PortfolioSection.projects),
+                  projects: profile.projects,
+                  githubUrl: profile.githubUrl,
+                  linkLauncher: widget.linkLauncher,
+                ),
+
                 ContactSection(
                   key: _scroll.contactKey,
                   profile: profile,

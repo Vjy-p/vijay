@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vijay/app.dart';
 import 'package:vijay/core/services/link_launcher.dart';
+import 'package:vijay/main.dart';
 
 class _FakeLinkLauncher implements LinkLauncher {
   final List<String> openedUrls = [];
@@ -32,7 +32,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      PortfolioApp(linkLauncher: linkLauncher ?? _FakeLinkLauncher()),
+      MyApp(linkLauncher: linkLauncher ?? _FakeLinkLauncher()),
     );
     await tester.pumpAndSettle();
   }
@@ -70,10 +70,7 @@ void main() {
   });
 
   Future<void> scrollToCenter(WidgetTester tester, Finder finder) async {
-    await Scrollable.ensureVisible(
-      tester.element(finder),
-      alignment: 0.5,
-    );
+    await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
     await tester.pumpAndSettle();
   }
 
