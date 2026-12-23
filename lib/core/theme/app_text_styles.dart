@@ -39,12 +39,12 @@ abstract final class AppTextStyles {
     color: AppColors.accent,
     fontSize: 12,
     letterSpacing: 1.8,
-    fontWeight: FontWeight.w900,
+    fontWeight: FontWeight.w800,
   );
 
   static const TextStyle buttonLabel = TextStyle(
     fontSize: 12,
-    fontWeight: FontWeight.w900,
+    fontWeight: FontWeight.w800,
     letterSpacing: 1.1,
   );
 }

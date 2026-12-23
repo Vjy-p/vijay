@@ -28,7 +28,6 @@ class PortfolioScrollController {
       ValueNotifier<PortfolioSection?>(null);
   final ValueNotifier<double> scrollProgress = ValueNotifier<double>(0);
 
-  final GlobalKey homeKey = GlobalKey();
   final GlobalKey contactKey = GlobalKey();
   final Map<PortfolioSection, GlobalKey> sectionKeys = {
     for (final section in PortfolioSection.values) section: GlobalKey(),
@@ -62,11 +61,23 @@ class PortfolioScrollController {
     activeSection.value = current;
   }
 
-  void scrollToSection(BuildContext context, PortfolioSection section) {
-    scrollToKey(context, keyFor(section));
+  void scrollToSection(
+    BuildContext context,
+    PortfolioSection section, {
+    double? headerOffset,
+  }) {
+    scrollToKey(context, keyFor(section), headerOffset: headerOffset);
   }
 
-  void scrollToKey(BuildContext context, GlobalKey key) {
+  void scrollToTop(BuildContext context) {
+    _scrollToOffset(context, 0);
+  }
+
+  void scrollToKey(
+    BuildContext context,
+    GlobalKey key, {
+    double? headerOffset,
+  }) {
     if (!scrollController.hasClients) return;
     final renderObject = key.currentContext?.findRenderObject();
     if (renderObject == null) return;
@@ -74,12 +85,17 @@ class PortfolioScrollController {
     final viewport = RenderAbstractViewport.of(renderObject);
     final rawOffset =
         viewport.getOffsetToReveal(renderObject, 0).offset -
-        AppSpacing.scrollOffsetCorrection;
+        (headerOffset ?? AppSpacing.scrollOffsetCorrection);
     final target = rawOffset.clamp(
       0.0,
       scrollController.position.maxScrollExtent,
     );
 
+    _scrollToOffset(context, target);
+  }
+
+  void _scrollToOffset(BuildContext context, double target) {
+    if (!scrollController.hasClients) return;
     if (MediaQuery.disableAnimationsOf(context)) {
       scrollController.jumpTo(target);
     } else {

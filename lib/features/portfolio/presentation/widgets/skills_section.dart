@@ -26,10 +26,7 @@ class SkillsSection extends StatelessWidget {
           runSpacing: AppSpacing.gridGap,
           children: [
             for (final group in groups)
-              SizedBox(
-                width: width,
-                child: _SkillGroupCard(group),
-              ),
+              SizedBox(width: width, child: _SkillGroupCard(group)),
           ],
         );
       },
@@ -59,7 +56,7 @@ class _SkillGroupCard extends StatelessWidget {
             color: AppColors.accent,
             fontSize: 12,
             letterSpacing: 1.4,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 18),
@@ -82,7 +79,7 @@ class _SkillGroupCard extends StatelessWidget {
                   skill,
                   style: const TextStyle(
                     color: AppColors.skillText,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

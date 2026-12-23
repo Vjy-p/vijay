@@ -57,10 +57,7 @@ class _ExperienceTile extends StatelessWidget {
               children: [
                 Text(
                   entry.role,
-                  style: AppTextStyles.display(
-                    fontSize: 21,
-                    letterSpacing: 0,
-                  ),
+                  style: AppTextStyles.display(fontSize: 21, letterSpacing: 0),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(

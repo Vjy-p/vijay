@@ -91,7 +91,40 @@ Features
 - AI players
 - Supabase backend
 - PostgreSQL Functions
-- Getx Architecture
+- GetX Architecture
+
+---
+
+### 🛒 NutsBite
+
+- Grocery & dry fruits e-commerce app built with Flutter
+- Product catalogue, cart, checkout, and payment flow
+
+---
+
+### 📚 Money Minds
+
+- Digital learning platform built with Flutter
+- Structured video lesson streaming, caching, and admin course management
+
+---
+
+### 📦 Inventory Pro
+
+- Inventory & order management app built with Flutter
+- Role-based access, REST APIs, order tracking, and notifications
+
+---
+
+## Development
+
+```sh
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+flutter build web --release --base-href /vijay/
+```
 
 ---
 

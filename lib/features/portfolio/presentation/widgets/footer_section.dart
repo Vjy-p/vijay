@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/services/link_feedback.dart';
 import '../../../../core/services/link_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 
@@ -27,31 +28,45 @@ class FooterSection extends StatelessWidget {
       horizontal: AppSpacing.horizontalPagePadding,
       vertical: 24,
     ),
-    child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-        child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          spacing: 16,
-          runSpacing: 12,
-          children: [
-            Text(
-              '© ${DateTime.now().year} $name. Built with Flutter.',
-              style: const TextStyle(color: AppColors.muted, fontSize: 11),
-            ),
-            InkWell(
-              onTap: () => linkLauncher.openUrl(githubUrl),
-              child: const Text(
-                'GITHUB ↗',
-                style: TextStyle(
-                  color: AppColors.accent,
-                  fontSize: 11,
-                  letterSpacing: 1.2,
-                  fontWeight: FontWeight.w800,
+    child: SafeArea(
+      top: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AppSpacing.maxContentWidth,
+          ),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 16,
+            runSpacing: 12,
+            children: [
+              Text(
+                '© ${DateTime.now().year} $name. Built with Flutter.',
+                style: const TextStyle(color: AppColors.muted, fontSize: 12),
+              ),
+              TextButton(
+                onPressed: () =>
+                    openUrlWithFeedback(context, linkLauncher, githubUrl),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.accent,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  minimumSize: const Size(48, 44),
+                ),
+                child: const Text(
+                  'GITHUB ↗',
+                  style: TextStyle(
+                    fontSize: 12,
+                    letterSpacing: 1.2,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),

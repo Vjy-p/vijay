@@ -1,9 +1,9 @@
 /// Responsive layout breakpoints used across the portfolio.
 abstract final class AppBreakpoints {
-  /// Threshold between mobile navigation / stacked hero and desktop layout.
+  /// Viewport width threshold between mobile navigation menu and desktop nav bar.
   static const double navigation = 920;
 
-  /// Threshold between stacked and side-by-side hero layouts.
+  /// Content width threshold between stacked and side-by-side hero layouts.
   static const double heroTwoColumn = 760;
 
   /// Threshold for two-column grids in Projects and Skills sections.

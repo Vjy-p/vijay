@@ -9,5 +9,6 @@ class EyebrowLabel extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(text, style: AppTextStyles.eyebrow);
+  Widget build(BuildContext context) =>
+      Text(text, style: AppTextStyles.eyebrow);
 }

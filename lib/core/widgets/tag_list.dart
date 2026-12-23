@@ -23,7 +23,7 @@ class TagList extends StatelessWidget {
           ),
           child: Text(
             tag,
-            style: const TextStyle(color: AppColors.tagText, fontSize: 11),
+            style: const TextStyle(color: AppColors.tagText, fontSize: 12),
           ),
         ),
     ],

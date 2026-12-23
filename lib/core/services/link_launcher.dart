@@ -14,13 +14,27 @@ abstract interface class LinkLauncher {
 class UrlLauncherService implements LinkLauncher {
   const UrlLauncherService();
 
+  static const Set<String> _allowedSchemes = {'http', 'https', 'mailto'};
+  static final RegExp _basicEmailPattern = RegExp(
+    r'^[^\s@?#]+@[^\s@?#]+\.[^\s@?#]+$',
+  );
+
   @override
   Future<bool> openUrl(String url) async {
     final trimmed = url.trim();
     if (trimmed.isEmpty) return false;
 
     final uri = Uri.tryParse(trimmed);
-    if (uri == null || !uri.hasScheme) return false;
+    if (uri == null) return false;
+
+    final scheme = uri.scheme.toLowerCase();
+    if (!_allowedSchemes.contains(scheme)) return false;
+
+    if (scheme == 'http' || scheme == 'https') {
+      if (!uri.hasAuthority || uri.host.isEmpty) return false;
+    } else if (scheme == 'mailto') {
+      if (!_basicEmailPattern.hasMatch(uri.path)) return false;
+    }
 
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -32,7 +46,8 @@ class UrlLauncherService implements LinkLauncher {
   @override
   Future<bool> openEmail(String email) {
     final trimmed = email.trim();
-    if (trimmed.isEmpty) return Future<bool>.value(false);
-    return openUrl('mailto:$trimmed');
+    if (!_basicEmailPattern.hasMatch(trimmed)) return Future<bool>.value(false);
+    final uri = Uri(scheme: 'mailto', path: trimmed);
+    return openUrl(uri.toString());
   }
 }

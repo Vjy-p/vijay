@@ -5,16 +5,14 @@ import '../domain/models/project.dart';
 import '../domain/models/skill_group.dart';
 
 /// Single editable source of truth for all portfolio content and links.
-///
-/// Update [linkedinUrl], [email], and [resumeUrl] with verified public values
-/// before publishing.
 abstract final class PortfolioData {
   static const String name = 'Vijay Pamu';
   static const String githubUrl = 'https://github.com/Vjy-p';
   static const String linkedinUrl =
-      ''; // Add your verified LinkedIn profile URL.
-  static const String email = ''; // Add a public contact email if desired.
-  static const String resumeUrl = ''; // Add a hosted PDF resume URL.
+      'https://www.linkedin.com/in/vijay-p-018930115/';
+  static const String email = 'vijji844@gmail.com';
+  static const String resumeUrl =
+      'https://drive.google.com/file/d/1WhsU4yfwYa-MohIvJhBOYb3F2gmdJHoK/view?usp=sharing';
 
   static const PortfolioProfile profile = PortfolioProfile(
     appTitle: 'Vijay Pamu | Flutter Developer',
@@ -23,11 +21,11 @@ abstract final class PortfolioData {
     heroStatus: 'FLUTTER DEVELOPER  /  OPEN TO FULL-TIME ROLES',
     heroTitlePrefix: 'Ideas into apps.\nPixels into',
     heroTitleHighlight: 'experiences.',
-    heroSummary: 'I’m Vijay Pamu — a Flutter Developer with 3+ years of experience shaping ideas into expressive, production-ready Android and iOS experiences. I care about the details, from the first interaction to the final release.',
+    heroSummary: 'I’m Vijay Pamu — a Flutter Developer with 3+ years of experience shaping ideas into expressive, production-ready Android, iOS, and Flutter Web experiences. I care about the details, from the first interaction to the final release.',
     heroMetrics: [
       HeroMetric(value: '3+', label: 'YEARS EXPERIENCE'),
       HeroMetric(value: '6', label: 'FEATURED PROJECTS'),
-      HeroMetric(value: 'iOS + ANDROID', label: 'PLATFORMS'),
+      HeroMetric(value: 'iOS + ANDROID + WEB', label: 'PLATFORMS'),
     ],
     heroCodeEntries: [
       CodeSnippetEntry(key: 'name', value: 'Vijay Pamu'),
@@ -74,7 +72,7 @@ abstract final class PortfolioData {
       role: 'Associate Flutter Developer',
       company: 'Wielabs Technologies',
       type: 'Full-time',
-      detail: 'Worked on Flutter application development, reusable UI, integrations and delivery. The company later shut down due to financial issues.',
+      detail: 'Worked on Flutter application development, reusable UI, integrations and delivery.',
     ),
     ExperienceEntry(
       period: 'SEP 2022 — JAN 2024',

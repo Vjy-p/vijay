@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_breakpoints.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/services/link_feedback.dart';
 import '../../../../core/services/link_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/section_container.dart';
@@ -44,7 +45,8 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     return SectionContainer(
       title: 'Selected work',
       trailing: TextButton.icon(
-        onPressed: () => widget.linkLauncher.openUrl(widget.githubUrl),
+        onPressed: () =>
+            openUrlWithFeedback(context, widget.linkLauncher, widget.githubUrl),
         icon: const Icon(Icons.arrow_outward_rounded, size: 16),
         label: const Text('GitHub'),
         style: TextButton.styleFrom(foregroundColor: AppColors.accent),
@@ -73,13 +75,14 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           const SizedBox(height: 24),
           LayoutBuilder(
             builder: (context, constraints) {
-              final width =
-                  constraints.maxWidth > AppBreakpoints.gridTwoColumn
+              final width = constraints.maxWidth > AppBreakpoints.gridTwoColumn
                   ? (constraints.maxWidth - AppSpacing.gridGap) / 2
                   : constraints.maxWidth;
 
               return AnimatedSwitcher(
-                duration: AppSpacing.filterDuration,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : AppSpacing.filterDuration,
                 child: SizedBox(
                   key: ValueKey(_selectedCategory),
                   width: constraints.maxWidth,

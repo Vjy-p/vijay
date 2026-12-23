@@ -114,15 +114,19 @@ class _HeroIntro extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 28),
-        Text(
-          profile.heroTitlePrefix,
-          style: AppTextStyles.display(fontSize: headlineSize),
-        ),
-        Text(
-          profile.heroTitleHighlight,
-          style: AppTextStyles.display(
-            fontSize: headlineSize,
-            color: AppColors.accent,
+        Semantics(
+          header: true,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: '${profile.heroTitlePrefix}\n'),
+                TextSpan(
+                  text: profile.heroTitleHighlight,
+                  style: const TextStyle(color: AppColors.accent),
+                ),
+              ],
+            ),
+            style: AppTextStyles.display(fontSize: headlineSize),
           ),
         ),
         const SizedBox(height: 25),
@@ -200,97 +204,114 @@ class _HeroCodeCard extends StatelessWidget {
   final List<CodeSnippetEntry> entries;
 
   @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 0.94,
-    child: Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.heroGradientStart,
-            AppColors.heroGradientMiddle,
-            AppColors.heroGradientEnd,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusHero),
-        border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.accent.withValues(alpha: 0.12),
-            blurRadius: 90,
-            spreadRadius: 6,
-          ),
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(24),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          AppColors.heroGradientStart,
+          AppColors.heroGradientMiddle,
+          AppColors.heroGradientEnd,
         ],
       ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: 0,
-            right: 0,
+      borderRadius: BorderRadius.circular(AppSpacing.radiusHero),
+      border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
+      boxShadow: [
+        BoxShadow(
+          color: AppColors.accent.withValues(alpha: 0.12),
+          blurRadius: 90,
+          spreadRadius: 6,
+        ),
+      ],
+    ),
+    child: Stack(
+      children: [
+        Positioned(
+          top: 0,
+          right: 0,
+          child: ExcludeSemantics(
             child: Icon(
               Icons.blur_on_rounded,
               size: 70,
               color: AppColors.accent.withValues(alpha: 0.13),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const _WindowDot(color: AppColors.windowClose),
-                  const SizedBox(width: 6),
-                  const _WindowDot(color: AppColors.windowMinimize),
-                  const SizedBox(width: 6),
-                  const _WindowDot(color: AppColors.cyan),
-                  const Spacer(),
-                  Text(
+        ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const ExcludeSemantics(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _WindowDot(color: AppColors.windowClose),
+                      SizedBox(width: 6),
+                      _WindowDot(color: AppColors.windowMinimize),
+                      SizedBox(width: 6),
+                      _WindowDot(color: AppColors.cyan),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
                     'FLUTTER / DART',
+                    textAlign: TextAlign.right,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.mono(letterSpacing: 1.2),
                   ),
-                ],
-              ),
-              const SizedBox(height: 28),
-              Text(
+                ),
+              ],
+            ),
+            const SizedBox(height: 28),
+            ExcludeSemantics(
+              child: Text(
                 'const creativeDeveloper = {',
                 style: AppTextStyles.mono(color: AppColors.cyan),
               ),
-              const SizedBox(height: 13),
-              for (final entry in entries) _CodeLine(entry),
-              const SizedBox(height: 13),
-              Text('};', style: AppTextStyles.mono()),
-              const Spacer(),
-              Container(height: 1, color: AppColors.border),
-              const SizedBox(height: 17),
-              Row(
-                children: [
-                  const Icon(
+            ),
+            const SizedBox(height: 13),
+            for (final entry in entries) _CodeLine(entry),
+            const SizedBox(height: 13),
+            ExcludeSemantics(child: Text('};', style: AppTextStyles.mono())),
+            const SizedBox(height: 28),
+            Container(height: 1, color: AppColors.border),
+            const SizedBox(height: 17),
+            Row(
+              children: [
+                const ExcludeSemantics(
+                  child: Icon(
                     Icons.auto_awesome_rounded,
                     size: 16,
                     color: AppColors.coral,
                   ),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: Text(
-                      'Ready to build what’s next',
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.mono(color: AppColors.textPrimary),
-                    ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    'Ready to build what’s next',
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(color: AppColors.textPrimary),
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(
+                ),
+                const SizedBox(width: 8),
+                const ExcludeSemantics(
+                  child: Icon(
                     Icons.north_east_rounded,
                     size: 15,
                     color: AppColors.accent,
                   ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
     ),
   );
 }
@@ -307,14 +328,14 @@ class _CodeLine extends StatelessWidget {
       children: [
         Text(
           "'${entry.key}'",
-          style: AppTextStyles.mono(fontSize: 11, color: AppColors.accent),
+          style: AppTextStyles.mono(fontSize: 12, color: AppColors.accent),
         ),
-        Text(': ', style: AppTextStyles.mono(fontSize: 11)),
+        Text(': ', style: AppTextStyles.mono(fontSize: 12)),
         Flexible(
           child: Text(
             "'${entry.value}',",
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.mono(fontSize: 11, color: AppColors.codeValue),
+            style: AppTextStyles.mono(fontSize: 12, color: AppColors.codeValue),
           ),
         ),
       ],

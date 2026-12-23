@@ -33,12 +33,15 @@ class SectionContainer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
-                  child: Text(
-                    title,
-                    style: AppTextStyles.display(
-                      fontSize: 42,
-                      height: 1.1,
-                      letterSpacing: -1.4,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      style: AppTextStyles.display(
+                        fontSize: 42,
+                        height: 1.1,
+                        letterSpacing: -1.4,
+                      ),
                     ),
                   ),
                 ),

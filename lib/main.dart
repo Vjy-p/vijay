@@ -8,13 +8,18 @@ import 'package:vijay/features/portfolio/presentation/pages/portfolio_home_page.
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  // Trigger preloading for all fonts used across AppTheme and AppTextStyles
-  // without blocking app startup if the network is slow or offline.
+
+  // Warm fonts used across AppTheme and AppTextStyles without blocking startup
+  // if the network is slow or offline.
   GoogleFonts.pendingFonts([
-    GoogleFonts.manrope(),
-    GoogleFonts.spaceGrotesk(),
+    GoogleFonts.manrope(fontWeight: FontWeight.w400),
+    GoogleFonts.manrope(fontWeight: FontWeight.w600),
+    GoogleFonts.manrope(fontWeight: FontWeight.w700),
+    GoogleFonts.manrope(fontWeight: FontWeight.w800),
+    GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700),
+    GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w800),
     GoogleFonts.spaceMono(),
-  ]);
+  ]).ignore();
   runApp(const MyApp());
 }
 
