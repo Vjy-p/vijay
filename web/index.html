@@ -73,13 +73,18 @@
     </div>
 
     <script>
-      window.addEventListener("flutter-first-frame", function () {
-        var splash = document.getElementById("splash");
-        splash.style.opacity = 0;
-        setTimeout(function () {
-          splash.remove();
-        }, 400);
-      });
+      window.addEventListener(
+        "flutter-first-frame",
+        function () {
+          var splash = document.getElementById("splash");
+          if (!splash) return;
+          splash.style.opacity = 0;
+          setTimeout(function () {
+            splash.remove();
+          }, 400);
+        },
+        { once: true },
+      );
     </script>
     <script src="flutter_bootstrap.js" async></script>
   </body>
