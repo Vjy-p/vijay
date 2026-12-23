@@ -33,11 +33,22 @@ class PortfolioHomePage extends StatefulWidget {
 class _PortfolioHomePageState extends State<PortfolioHomePage> {
   final PortfolioScrollController _scroll = PortfolioScrollController();
   bool _menuOpen = false;
+  bool _metricsUpdateScheduled = false;
 
   @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _scheduleMetricsUpdate() {
+    if (_metricsUpdateScheduled) return;
+    _metricsUpdateScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _metricsUpdateScheduled = false;
+      if (!mounted) return;
+      _scroll.updateFromScrollPosition();
+    });
   }
 
   void _navigateToSection(PortfolioSection section) {
@@ -75,50 +86,55 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
       body: Stack(
         children: [
           const _AmbientGlowBackground(),
-          SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            controller: _scroll.scrollController,
-            child: Column(
-              children: [
-                const SizedBox(height: AppSpacing.navHeight),
-                HeroSection(
-                  key: _scroll.homeKey,
-                  profile: profile,
-                  onExploreWork: () =>
-                      _navigateToSection(PortfolioSection.projects),
-                  onContact: () => _navigateToKey(_scroll.contactKey),
-                ),
-                AboutSection(
-                  key: _scroll.keyFor(PortfolioSection.about),
-                  bio: profile.aboutBio,
-                  facts: profile.aboutFacts,
-                ),
-                ExperienceSection(
-                  key: _scroll.keyFor(PortfolioSection.experience),
-                  experiences: profile.experiences,
-                ),
-                SkillsSection(
-                  key: _scroll.keyFor(PortfolioSection.skills),
-                  groups: profile.skillGroups,
-                ),
-                ProjectsSection(
-                  key: _scroll.keyFor(PortfolioSection.projects),
-                  projects: profile.projects,
-                  githubUrl: profile.githubUrl,
-                  linkLauncher: widget.linkLauncher,
-                ),
-
-                ContactSection(
-                  key: _scroll.contactKey,
-                  profile: profile,
-                  linkLauncher: widget.linkLauncher,
-                ),
-                FooterSection(
-                  name: profile.name,
-                  githubUrl: profile.githubUrl,
-                  linkLauncher: widget.linkLauncher,
-                ),
-              ],
+          NotificationListener<ScrollMetricsNotification>(
+            onNotification: (_) {
+              _scheduleMetricsUpdate();
+              return false;
+            },
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              controller: _scroll.scrollController,
+              child: Column(
+                children: [
+                  const SizedBox(height: AppSpacing.navHeight),
+                  HeroSection(
+                    key: _scroll.homeKey,
+                    profile: profile,
+                    onExploreWork: () =>
+                        _navigateToSection(PortfolioSection.projects),
+                    onContact: () => _navigateToKey(_scroll.contactKey),
+                  ),
+                  AboutSection(
+                    key: _scroll.keyFor(PortfolioSection.about),
+                    bio: profile.aboutBio,
+                    facts: profile.aboutFacts,
+                  ),
+                  ExperienceSection(
+                    key: _scroll.keyFor(PortfolioSection.experience),
+                    experiences: profile.experiences,
+                  ),
+                  SkillsSection(
+                    key: _scroll.keyFor(PortfolioSection.skills),
+                    groups: profile.skillGroups,
+                  ),
+                  ProjectsSection(
+                    key: _scroll.keyFor(PortfolioSection.projects),
+                    projects: profile.projects,
+                    githubUrl: profile.githubUrl,
+                    linkLauncher: widget.linkLauncher,
+                  ),
+                  ContactSection(
+                    key: _scroll.contactKey,
+                    profile: profile,
+                    linkLauncher: widget.linkLauncher,
+                  ),
+                  FooterSection(
+                    name: profile.name,
+                    githubUrl: profile.githubUrl,
+                    linkLauncher: widget.linkLauncher,
+                  ),
+                ],
+              ),
             ),
           ),
           Positioned(

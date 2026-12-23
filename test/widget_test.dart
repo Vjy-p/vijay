@@ -115,4 +115,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsNothing);
   });
+
+  testWidgets('updates LinearProgressIndicator accurately as page scrolls', (
+    tester,
+  ) async {
+    await pumpPortfolio(tester, size: const Size(1280, 900));
+
+    final indicatorFinder = find.byType(LinearProgressIndicator);
+    expect(tester.widget<LinearProgressIndicator>(indicatorFinder).value, 0.0);
+
+    final scrollable = tester.state<ScrollableState>(
+      find.byType(Scrollable).first,
+    );
+    final maxExtent = scrollable.position.maxScrollExtent;
+    expect(maxExtent, greaterThan(0));
+
+    scrollable.position.jumpTo(maxExtent * 0.5);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<LinearProgressIndicator>(indicatorFinder).value,
+      closeTo(0.5, 0.01),
+    );
+
+    scrollable.position.jumpTo(maxExtent);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<LinearProgressIndicator>(indicatorFinder).value,
+      closeTo(1.0, 0.01),
+    );
+
+    scrollable.position.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<LinearProgressIndicator>(indicatorFinder).value,
+      closeTo(0.0, 0.01),
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_spacing.dart';
 
 /// Named page sections linked from the navigation bar and scroll spy.
+///
+/// Order matches the vertical section order in `PortfolioHomePage`.
 enum PortfolioSection {
   about('About'),
-  projects('Projects'),
   experience('Experience'),
-  skills('Skills');
+  skills('Skills'),
+  projects('Projects');
 
   const PortfolioSection(this.label);
 
@@ -35,6 +37,11 @@ class PortfolioScrollController {
   GlobalKey keyFor(PortfolioSection section) => sectionKeys[section]!;
 
   void _handleScroll() {
+    updateFromScrollPosition();
+  }
+
+  /// Recomputes [scrollProgress] and [activeSection] from the current scroll metrics.
+  void updateFromScrollPosition() {
     if (!scrollController.hasClients) return;
     final position = scrollController.position;
     final max = position.maxScrollExtent;

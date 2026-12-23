@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vjy-p.github.io/vijay/sitemap.xml
