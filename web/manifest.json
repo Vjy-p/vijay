@@ -1,11 +1,11 @@
 {
-    "name": "vijay",
-    "short_name": "vijay",
+    "name": "Vijay Pamu | Flutter Developer",
+    "short_name": "Vijay Pamu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#080A12",
+    "theme_color": "#080A12",
+    "description": "Responsive dark-mode Flutter Developer portfolio for Vijay Pamu.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

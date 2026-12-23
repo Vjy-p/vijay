@@ -11,7 +11,6 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
-
   cupertino_icons: ^1.0.8
   google_fonts: ^9.0.0
   url_launcher: ^6.3.3
@@ -21,14 +20,45 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^6.0.0
+  icons_launcher: ^3.1.0
+
+icons_launcher:
+  image_path: "assets/logo/logo.png"
+  platforms:
+    android:
+      enable: true
+    ios:
+      enable: true
+    web:
+      enable: true
+# platforms:
+#   android:
+#     enable: true
+#     image_path: "assets/logo/logo.png"
+#     # notification_image: "assets/ic_foreground.png"
+#     # adaptive_background_color: "#ffffff"
+#     # adaptive_background_image: "assets/ic_background.png"
+#     # adaptive_foreground_image: "assets/ic_foreground.png"
+#     # adaptive_round_image: "assets/ic_logo_round.png"
+#     # adaptive_monochrome_image: "assets/ic_black_white.png"
+#   ios:
+#     enable: true
+#     image_path: "assets/logo/logo.png"
+#     # For iOS 18+ (support dark and tinted)
+#     # dark_path: "assets/ic_logo_rectangle_dark.png"
+#     # tinted_path: "assets/ic_logo_rectangle_tinted.png"
+#   web:
+#     enable: false
+#     image_path: "assets/logo/logo.png"
+#     # maskable_image_path: "assets/ic_logo_radius.png"
+#     # favicon_path: "assets/ic_logo_round.png"
+#     # favicon_output_extension: ".ico"
 
 flutter:
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/logo/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
